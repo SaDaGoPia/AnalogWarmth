@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Analog Warmth",
+  "version": "0.1.0",
+  "description": "Color analógico (válvulas, cinta, vinilo, consola) para el audio de YouTube y otras páginas.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "background.js",
+    "scripts": ["background.js"]
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Analog Warmth",
+    "default_icon": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png" }
+  },
+  "icons": { "16": "icons/icon-16.png", "32": "icons/icon-32.png", "48": "icons/icon-48.png", "128": "icons/icon-128.png" },
+  "commands": {
+    "toggle-ab": {
+      "suggested_key": { "default": "Alt+Shift+A" },
+      "description": "Alternar A/B (original / procesado)"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content/content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content/*.js", "content/dsp/*.js", "shared/*.js"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": { "id": "analog-warmth@local", "strict_min_version": "128.0" }
+  }
+}

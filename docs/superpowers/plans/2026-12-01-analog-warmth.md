@@ -1805,7 +1805,7 @@ git commit -m "feat: add media capture guard and per-tab audio engine"
   - Cada frame publica cada 33 ms `{ status: 'processing'|'waiting'|'unsupported'|'none'|'off', host: string, top: boolean, levels: [l, r] }` hasta que el puerto se desconecta.
 - Atajo: el comando `toggle-ab` alterna `bypass` en el estado guardado.
 
-- [ ] **Step 1: Crear `manifest.json`**
+- [x] **Step 1: Crear `manifest.json`**
 
 ```json
 {
@@ -1852,7 +1852,7 @@ git commit -m "feat: add media capture guard and per-tab audio engine"
 
 Nota: Chrome avisa (sin error) de las claves `background.scripts` y `browser_specific_settings`; Firefox ignora `service_worker`. Es lo esperado.
 
-- [ ] **Step 2: Crear `background.js`** (script clásico: el atajo alterna `bypass`)
+- [x] **Step 2: Crear `background.js`** (script clásico: el atajo alterna `bypass`)
 
 ```js
 const api = globalThis.browser ?? globalThis.chrome;
@@ -1865,7 +1865,7 @@ api.commands.onCommand.addListener(async (command) => {
 });
 ```
 
-- [ ] **Step 3: Crear `content/content.js`** (bootstrap clásico)
+- [x] **Step 3: Crear `content/content.js`** (bootstrap clásico)
 
 ```js
 (() => {
@@ -1878,7 +1878,7 @@ api.commands.onCommand.addListener(async (command) => {
 })();
 ```
 
-- [ ] **Step 4: Crear `content/main.js`**
+- [x] **Step 4: Crear `content/main.js`**
 
 ```js
 import { api, loadState, onStateChange } from '../shared/api.js';
@@ -2008,7 +2008,7 @@ api.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 scan();
 ```
 
-- [ ] **Step 5: Crear `tools/make-icons.mjs`** (codificador PNG sin dependencias: perilla ámbar sobre fondo carbón)
+- [x] **Step 5: Crear `tools/make-icons.mjs`** (codificador PNG sin dependencias: perilla ámbar sobre fondo carbón)
 
 ```js
 import { mkdirSync, writeFileSync } from 'node:fs';
@@ -2110,12 +2110,12 @@ for (const size of [16, 32, 48, 128]) {
 }
 ```
 
-- [ ] **Step 6: Generar los iconos y revisarlos**
+- [x] **Step 6: Generar los iconos y revisarlos**
 
 Run: `node tools/make-icons.mjs`
 Expected: se imprimen 4 rutas. Abrir `icons/icon-128.png` con la herramienta Read para comprobarlo visualmente: perilla ámbar con aro crema y marca oscura hacia arriba a la izquierda, sobre un cuadrado redondeado oscuro.
 
-- [ ] **Step 7: Crear un popup provisional `popup/popup.html`** (para que el manifest sea válido; la T11 lo reemplaza)
+- [x] **Step 7: Crear un popup provisional `popup/popup.html`** (para que el manifest sea válido; la T11 lo reemplaza)
 
 ```html
 <!doctype html>
@@ -2135,12 +2135,12 @@ Expected: se imprimen 4 rutas. Abrir `icons/icon-128.png` con la herramienta Rea
 
 Expected: los 7 puntos se cumplen. Si alguno falla, depurar con superpowers:systematic-debugging antes de continuar.
 
-- [ ] **Step 9: Ejecutar los tests unitarios**
+- [x] **Step 9: Ejecutar los tests unitarios**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 10: Commit**
+- [x] **Step 10: Commit**
 
 ```bash
 git add manifest.json background.js content/content.js content/main.js tools/make-icons.mjs icons popup/popup.html
