@@ -14,9 +14,22 @@ Extensión de navegador (Chrome y Firefox, Manifest V3, JavaScript puro, sin dep
 
 - [x] 2026-12-01: brainstorming y spec aprobados.
 - [x] 2026-12-01: plan de implementación escrito (12 tareas).
-- [ ] Ejecución del plan: pendiente de elegir el modo (subagentes o en esta sesión).
+- [ ] Ejecución del plan en marcha con `superpowers:subagent-driven-development`, en la rama **`feat/v1`** (no en master). Pausada el 2026-12-01 porque se agotó la cuota.
+  - Tasks 1–5: implementadas y revisadas (aprobadas).
+  - Task 6 (harness DSP): implementada y con commit `2b5cb3d`, pero **su revisión quedó interrumpida**. Hay que repetirla.
 
-**Siguiente paso:** Task 7 del plan (Task 6 completada 2026-12-01).
+**Siguiente paso:** en la rama `feat/v1`, volver a lanzar la revisión de la Task 6 (el paquete de diff ya existe: `.superpowers/sdd/2026-12-01-analog-warmth/review-271f062..2b5cb3d.diff`). Si se aprueba, seguir con la Task 7.
+
+**Registro de ejecución (para el controlador):** `.superpowers/sdd/2026-12-01-analog-warmth/` (no versionado). Contiene:
+- `progress.md`: ledger con las decisiones tomadas y el estado de cada tarea. Léelo antes que nada al retomar.
+- `context.md`: restricciones comunes para los implementadores.
+- `reviewer-instructions.md`: instrucciones para los revisores.
+- `task-N-brief.md` y `task-N-report.md`: el encargo y el informe de cada tarea.
+
+Detalles del proceso:
+- Los subagentes implementadores usan el modelo Haiku y los revisores Sonnet.
+- Playwright MCP funciona dentro de los subagentes, así que sirve para ejecutar el harness (necesario en la Task 7).
+- Las pruebas manuales en el navegador (Tasks 9, 11 y 12) quedan para el usuario: en esta máquina no hay Chrome ni Firefox instalados.
 
 ## Decisiones clave
 
