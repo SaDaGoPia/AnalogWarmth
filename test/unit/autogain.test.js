@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { AUTOGAIN, rms, toDb, autoGainStep } from '../../content/dsp/autogain.js';
+import { AUTOGAIN, rms, toDb, autoGainStep, autoGainTau } from '../../content/dsp/autogain.js';
 
 const near = (a, b, eps) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
@@ -34,4 +34,21 @@ test('clamps the target', () => {
   let g = 0;
   for (let i = 0; i < 400; i++) g = autoGainStep(g, 1, 0.001, 0.1);
   near(g, AUTOGAIN.maxDb, 0.01);
+});
+
+test('after a seed the step uses the fast tau for seedSeconds, then the slow one', () => {
+  assert.equal(AUTOGAIN.seedTau, 0.5);
+  assert.equal(autoGainTau(0), AUTOGAIN.seedTau);
+  assert.equal(autoGainTau(AUTOGAIN.seedSeconds - 0.01), AUTOGAIN.seedTau);
+  assert.equal(autoGainTau(AUTOGAIN.seedSeconds), AUTOGAIN.tau);
+  assert.equal(autoGainTau(Infinity), AUTOGAIN.tau);
+  const target = toDb(0.1) - toDb(0.2);
+  near(autoGainStep(0, 0.1, 0.2, 0.1, AUTOGAIN.seedTau), target * (1 - Math.exp(-0.1 / 0.5)), 1e-9);
+});
+
+test('fast phase: a 5 dB seed error is within 0.1 dB of the target after seedSeconds', () => {
+  const target = toDb(0.1) - toDb(0.178);
+  let g = 0;
+  for (let t = 0; t < AUTOGAIN.seedSeconds - 1e-9; t += 0.1) g = autoGainStep(g, 0.1, 0.178, 0.1, autoGainTau(t));
+  near(g, target, 0.1);
 });

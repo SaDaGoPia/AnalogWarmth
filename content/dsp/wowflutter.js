@@ -2,8 +2,11 @@ import { ramp } from './ramp.js';
 
 export const WOW_BASE_DELAY = 0.005;
 
+// Whole samples: a fractional delay makes DelayNode interpolate linearly, which dulls the highs.
+export const wowBaseDelaySamples = (sampleRate) => Math.round(WOW_BASE_DELAY * sampleRate);
+
 export function createWowFlutter(ctx) {
-  const delay = new DelayNode(ctx, { maxDelayTime: 0.02, delayTime: WOW_BASE_DELAY });
+  const delay = new DelayNode(ctx, { maxDelayTime: 0.02, delayTime: wowBaseDelaySamples(ctx.sampleRate) / ctx.sampleRate });
   const wowLfo = new OscillatorNode(ctx, { frequency: 0.5 });
   const flutterLfo = new OscillatorNode(ctx, { frequency: 6.1 });
   const wowDepth = new GainNode(ctx, { gain: 0 });

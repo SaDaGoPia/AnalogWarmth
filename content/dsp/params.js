@@ -51,7 +51,9 @@ export function mapParams(knobs, character, sampleRate = 48000) {
   };
 }
 
+// Equal-gain (linear) law: the dry path is latency-aligned with the wet one, so the two are
+// highly correlated and constant-power would be ~+3 dB louder at 50 %.
 export function mixGains(mix, active) {
   if (!active) return { dry: 1, wet: 0 };
-  return { dry: Math.cos((mix * Math.PI) / 2), wet: Math.sin((mix * Math.PI) / 2) };
+  return { dry: 1 - mix, wet: mix };
 }

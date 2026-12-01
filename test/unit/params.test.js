@@ -75,11 +75,13 @@ test('output gain', () => {
   near(map('tube', { output: -6 }).output.gain, dbToGain(-6));
 });
 
-test('mixGains is equal-power and bypass is pure dry', () => {
+test('mixGains is equal-gain (linear) because dry and wet are aligned and correlated; bypass is pure dry', () => {
   for (const m of [0, 0.25, 0.5, 1]) {
     const { dry, wet } = mixGains(m, true);
-    near(dry * dry + wet * wet, 1, 1e-9);
+    near(dry + wet, 1, 1e-9);
+    near(wet, m, 1e-9);
   }
+  assert.deepEqual(mixGains(0.5, true), { dry: 0.5, wet: 0.5 });
   near(mixGains(1, true).dry, 0, 1e-9);
   assert.deepEqual(mixGains(0.7, false), { dry: 1, wet: 0 });
 });

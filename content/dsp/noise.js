@@ -37,6 +37,9 @@ export function createNoise(ctx) {
   crackleSource.connect(crackleGain).connect(gate);
   hissSource.start();
   crackleSource.start();
+  let playing = false;
+  let level = 1;
+  const updateGate = (t) => ramp(ctx, gate.gain, playing ? level : 0, t);
 
   return {
     output: gate,
@@ -45,7 +48,13 @@ export function createNoise(ctx) {
       ramp(ctx, crackleGain.gain, p.crackleGain, t);
     },
     setPlaying(on, t) {
-      ramp(ctx, gate.gain, on ? 1 : 0, t);
+      playing = on;
+      updateGate(t);
+    },
+    // Follows the player's volume and mute (0..1).
+    setLevel(value, t) {
+      level = value;
+      updateGate(t);
     },
     dispose() {
       hissSource.stop();
