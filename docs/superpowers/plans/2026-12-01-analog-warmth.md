@@ -1212,7 +1212,7 @@ source ─► saturation ─► tone ─► compressor ─► wow ─► stereo 
                                                        noise ─────────────────────────────► wetGain
 ```
 
-- [ ] **Step 1: Implementar `content/dsp/ramp.js`**
+- [x] **Step 1: Implementar `content/dsp/ramp.js`**
 
 ```js
 // Smoothly move an AudioParam. rampTime 0 = immediate.
@@ -1223,7 +1223,7 @@ export function ramp(ctx, param, value, rampTime) {
 }
 ```
 
-- [ ] **Step 2: Implementar `content/dsp/saturation.js`**
+- [x] **Step 2: Implementar `content/dsp/saturation.js`**
 
 ```js
 import { makeCurve } from './curves.js';
@@ -1254,7 +1254,7 @@ export function createSaturation(ctx) {
 }
 ```
 
-- [ ] **Step 3: Implementar `content/dsp/tone.js`**
+- [x] **Step 3: Implementar `content/dsp/tone.js`**
 
 ```js
 import { ramp } from './ramp.js';
@@ -1282,7 +1282,7 @@ export function createTone(ctx) {
 }
 ```
 
-- [ ] **Step 4: Implementar `content/dsp/compressor.js`**
+- [x] **Step 4: Implementar `content/dsp/compressor.js`**
 
 ```js
 import { ramp } from './ramp.js';
@@ -1306,7 +1306,7 @@ export function createCompressor(ctx) {
 }
 ```
 
-- [ ] **Step 5: Implementar `content/dsp/wowflutter.js`**
+- [x] **Step 5: Implementar `content/dsp/wowflutter.js`**
 
 ```js
 import { ramp } from './ramp.js';
@@ -1339,7 +1339,7 @@ export function createWowFlutter(ctx) {
 }
 ```
 
-- [ ] **Step 6: Implementar `content/dsp/stereo.js`** (M/S: `L' = M + w·HP(S)`, `R' = M − w·HP(S)`. El paso alto sobre S deja los graves en mono.)
+- [x] **Step 6: Implementar `content/dsp/stereo.js`** (M/S: `L' = M + w·HP(S)`, `R' = M − w·HP(S)`. El paso alto sobre S deja los graves en mono.)
 
 ```js
 import { ramp } from './ramp.js';
@@ -1386,7 +1386,7 @@ export function createStereo(ctx) {
 }
 ```
 
-- [ ] **Step 7: Implementar `content/dsp/noise.js`**
+- [x] **Step 7: Implementar `content/dsp/noise.js`**
 
 ```js
 import { generateCrackle, generatePink } from './noise-gen.js';
@@ -1447,7 +1447,7 @@ export function createNoise(ctx) {
 }
 ```
 
-- [ ] **Step 8: Implementar `content/dsp/output.js`**
+- [x] **Step 8: Implementar `content/dsp/output.js`**
 
 ```js
 import { dbToGain } from './params.js';
@@ -1474,7 +1474,7 @@ export function createOutput(ctx) {
 }
 ```
 
-- [ ] **Step 9: Implementar `content/dsp/chain.js`**
+- [x] **Step 9: Implementar `content/dsp/chain.js`**
 
 ```js
 import { autoGainStep, rms } from './autogain.js';
@@ -1572,17 +1572,17 @@ export function createChain(ctx, source) {
 }
 ```
 
-- [ ] **Step 10: Ejecutar el harness y comprobar que pasa**
+- [x] **Step 10: Ejecutar el harness y comprobar que pasa**
 
 Run: `node tools/serve.mjs` (en segundo plano), abrir `http://localhost:8080/test/harness/` y esperar a que el título cambie.
 Expected: título `HARNESS PASS` y las 8 filas en PASS. Anotar en el mensaje del commit los dB de compensación por preset que muestra la última fila. Si una comprobación falla, depurar con superpowers:systematic-debugging; no relajar los umbrales sin justificarlo en el commit.
 
-- [ ] **Step 11: Ejecutar los tests unitarios**
+- [x] **Step 11: Ejecutar los tests unitarios**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 12: Commit**
+- [x] **Step 12: Commit**
 
 ```bash
 git add content/dsp

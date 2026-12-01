@@ -14,11 +14,9 @@ Extensión de navegador (Chrome y Firefox, Manifest V3, JavaScript puro, sin dep
 
 - [x] 2026-12-01: brainstorming y spec aprobados.
 - [x] 2026-12-01: plan de implementación escrito (12 tareas).
-- [ ] Ejecución del plan en marcha con `superpowers:subagent-driven-development`, en la rama **`feat/v1`** (no en master). Pausada el 2026-12-01 porque se agotó la cuota.
-  - Tasks 1–5: implementadas y revisadas (aprobadas).
-  - Task 6 (harness DSP): implementada y con commit `2b5cb3d`, pero **su revisión quedó interrumpida**. Hay que repetirla.
+- [ ] Ejecución del plan en marcha con `superpowers:subagent-driven-development`, en la rama **`feat/v1`** (no en master). Tasks 1–6 implementadas y aprobadas en revisión.
 
-**Siguiente paso:** en la rama `feat/v1`, volver a lanzar la revisión de la Task 6 (el paquete de diff ya existe: `.superpowers/sdd/2026-12-01-analog-warmth/review-271f062..2b5cb3d.diff`). Si se aprueba, seguir con la Task 7.
+**Siguiente paso:** Task 8 del plan (Task 7 completada 2026-12-01).
 
 **Registro de ejecución (para el controlador):** `.superpowers/sdd/2026-12-01-analog-warmth/` (no versionado). Contiene:
 - `progress.md`: ledger con las decisiones tomadas y el estado de cada tarea. Léelo antes que nada al retomar.
