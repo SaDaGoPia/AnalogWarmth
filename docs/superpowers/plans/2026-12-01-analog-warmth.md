@@ -735,7 +735,7 @@ git commit -m "feat: map knob values to DSP parameters"
 - Produces: `AUTOGAIN = { tau: 3, minDb: -18, maxDb: 12, silenceDb: -60 }`, `rms(Float32Array|number[]) → number`, `toDb(x) → number`, `autoGainStep(currentDb, dryRms, wetRms, dt) → number`.
 - Produces: `seededRandom(seed) → () => number` (mulberry32), `generatePink(length, rand?) → Float32Array` (pico 1), `generateCrackle(length, sampleRate, rand?) → Float32Array` (pico 1, disperso).
 
-- [ ] **Step 1: Escribir los tests que fallan**
+- [x] **Step 1: Escribir los tests que fallan**
 
 `test/unit/autogain.test.js`:
 ```js
@@ -814,12 +814,12 @@ test('crackle is normalised and sparse', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecutar los tests y comprobar que fallan**
+- [x] **Step 2: Ejecutar los tests y comprobar que fallan**
 
 Run: `node --test test/unit/autogain.test.js test/unit/noise-gen.test.js`
 Expected: FAIL con `Cannot find module`
 
-- [ ] **Step 3: Implementar `content/dsp/autogain.js`**
+- [x] **Step 3: Implementar `content/dsp/autogain.js`**
 
 ```js
 export const AUTOGAIN = Object.freeze({ tau: 3, minDb: -18, maxDb: 12, silenceDb: -60 });
@@ -842,7 +842,7 @@ export function autoGainStep(currentDb, dryRms, wetRms, dt) {
 }
 ```
 
-- [ ] **Step 4: Implementar `content/dsp/noise-gen.js`**
+- [x] **Step 4: Implementar `content/dsp/noise-gen.js`**
 
 ```js
 export function seededRandom(seed) {
@@ -901,12 +901,12 @@ export function generateCrackle(length, sampleRate, rand = Math.random) {
 }
 ```
 
-- [ ] **Step 5: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 5: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add content/dsp/autogain.js content/dsp/noise-gen.js test/unit/autogain.test.js test/unit/noise-gen.test.js
