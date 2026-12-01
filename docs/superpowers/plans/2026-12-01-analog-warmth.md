@@ -2161,7 +2161,7 @@ git commit -m "feat: wire content script, background shortcut and icons"
 - Produces: `VU_REF_DBFS = -18`, `rmsToVu(rms) → [-20, 3]`, `vuToPosition(vu) → [0, 1]`, `vuStep(prev, target, dt, tau = 0.1)`.
 - Produces: `STATUS_TEXT`, `aggregateStatus(frames, {inaccessible}) → {status, host}`, `aggregateLevels(frames) → [l, r]`, `statusLine({status, host}) → string`.
 
-- [ ] **Step 1: Escribir los tests que fallan**
+- [x] **Step 1: Escribir los tests que fallan**
 
 `test/unit/knob-math.test.js`:
 ```js
@@ -2274,12 +2274,12 @@ test('status line', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecutar los tests y comprobar que fallan**
+- [x] **Step 2: Ejecutar los tests y comprobar que fallan**
 
 Run: `node --test test/unit/knob-math.test.js test/unit/vu-math.test.js test/unit/status.test.js`
 Expected: FAIL con `Cannot find module`
 
-- [ ] **Step 3: Implementar `popup/components/knob-math.js`**
+- [x] **Step 3: Implementar `popup/components/knob-math.js`**
 
 ```js
 import { clampKnob } from '../../shared/presets.js';
@@ -2329,7 +2329,7 @@ export function formatValue(value, def) {
 }
 ```
 
-- [ ] **Step 4: Implementar `popup/components/vu-math.js`**
+- [x] **Step 4: Implementar `popup/components/vu-math.js`**
 
 ```js
 export const VU_REF_DBFS = -18;
@@ -2349,7 +2349,7 @@ export function vuStep(prev, target, dt, tau = 0.1) {
 }
 ```
 
-- [ ] **Step 5: Implementar `popup/status.js`**
+- [x] **Step 5: Implementar `popup/status.js`**
 
 ```js
 const PRIORITY = ['processing', 'waiting', 'unsupported', 'none', 'off'];
@@ -2395,12 +2395,12 @@ export function statusLine({ status, host }) {
 }
 ```
 
-- [ ] **Step 6: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 6: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add popup/components/knob-math.js popup/components/vu-math.js popup/status.js test/unit/knob-math.test.js test/unit/vu-math.test.js test/unit/status.test.js
