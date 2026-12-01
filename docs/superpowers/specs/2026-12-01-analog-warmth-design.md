@@ -137,9 +137,12 @@ El mapeo vive en `params.js` (función pura, testeable).
 | **Mezcla** | mezcla | Crossfade de potencia constante dry/wet. |
 | **Salida** | salida | Ganancia de usuario + compensación automática + limitador final (`DynamicsCompressor` con threshold −1 dB, ratio 20, attack 1 ms). |
 
-**Compensación automática de ganancia:** función de Drive, Calidez y Glue, calibrada
-con ruido rosa en el harness para que el nivel RMS procesado quede a ±1 dB del
-original en los valores de cada preset.
+**Compensación automática de ganancia:** se mide en tiempo de ejecución. Se comparan
+el RMS de la señal seca y el de la procesada, y la ganancia del camino procesado
+converge lentamente (τ ≈ 3 s, límites −18/+12 dB) a la diferencia, con lo que el A/B
+queda a nivel parecido con cualquier ajuste. El harness comprueba que la compensación
+de cada preset cae en rango y deja el nivel a ±1 dB. *(Revisado al planificar: sustituye
+a la fórmula calibrada; véase "Desviaciones" en el plan.)*
 
 ## 5. Presets (valores base)
 
