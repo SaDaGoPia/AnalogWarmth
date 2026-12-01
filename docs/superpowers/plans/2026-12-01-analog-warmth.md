@@ -436,7 +436,7 @@ git commit -m "feat: add persisted state model and storage helpers"
 - Produces: `CURVE_RANGE = 8`, `CURVE_TYPES = ['tube','tape','vinyl','console']`, `makeCurve(type, n = 8193) → Float32Array` (cacheada por `type:n`). El índice `i` corresponde a `x = (2i/(n-1) − 1)·CURVE_RANGE`. La pendiente en 0 es 1. Tube es asimétrica (armónicos pares); las demás son impares y simétricas.
 - Uso: el WaveShaper recibe la señal multiplicada por `drive/CURVE_RANGE`, así que la salida es `f(señal·drive)` con 18 dB de margen antes del extremo de la curva.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 `test/unit/curves.test.js`:
 ```js
@@ -479,12 +479,12 @@ test('curves are cached and unknown types throw', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecutar el test y comprobar que falla**
+- [x] **Step 2: Ejecutar el test y comprobar que falla**
 
 Run: `node --test test/unit/curves.test.js`
 Expected: FAIL con `Cannot find module ... curves.js`
 
-- [ ] **Step 3: Implementar `content/dsp/curves.js`**
+- [x] **Step 3: Implementar `content/dsp/curves.js`**
 
 ```js
 export const CURVE_RANGE = 8;
@@ -518,12 +518,12 @@ export function makeCurve(type, n = 8193) {
 }
 ```
 
-- [ ] **Step 4: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 4: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add content/dsp/curves.js test/unit/curves.test.js
