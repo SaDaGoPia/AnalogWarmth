@@ -27,3 +27,7 @@ test('status line', () => {
   assert.equal(statusLine({ status: 'off', host: 'youtube.com' }), STATUS_TEXT.off);
   assert.equal(statusLine({ status: 'connecting', host: '' }), STATUS_TEXT.connecting);
 });
+
+test('inaccessible text fits both internal pages and tabs opened before installing', () => {
+  assert.equal(STATUS_TEXT.inaccessible, 'Página no accesible (si acabas de instalar, recarga la pestaña)');
+});

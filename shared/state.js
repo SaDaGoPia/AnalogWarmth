@@ -24,6 +24,14 @@ export function normalizeState(raw) {
   };
 }
 
+// Key-order independent: storage round-trips do not keep the order of object keys.
+export function statesEqual(a, b) {
+  const x = normalizeState(a);
+  const y = normalizeState(b);
+  if (x.enabled !== y.enabled || x.bypass !== y.bypass || x.preset !== y.preset) return false;
+  return PRESET_IDS.every((id) => KNOB_DEFS.every((def) => x.overrides[id][def.id] === y.overrides[id][def.id]));
+}
+
 export const DEFAULT_STATE = Object.freeze(normalizeState(undefined));
 
 function withPresetOverrides(state, next) {

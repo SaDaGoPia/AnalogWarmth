@@ -1,6 +1,6 @@
 import { api, loadState, onStateChange, saveState } from '../shared/api.js';
 import { KNOB_DEFS, PRESET_IDS, PRESETS, isModified, resolveKnobs } from '../shared/presets.js';
-import { withKnob, withKnobReset, withPresetReset } from '../shared/state.js';
+import { statesEqual, withKnob, withKnobReset, withPresetReset } from '../shared/state.js';
 import { createDeco } from './components/deco.js';
 import { createKnob } from './components/knob.js';
 import { createSelector } from './components/selector.js';
@@ -9,9 +9,12 @@ import { aggregateLevels, aggregateStatus, statusLine } from './status.js';
 
 const $ = (sel) => document.querySelector(sel);
 const HOLD_MS = 300;
+// Storage echoes of our own earlier writes arrive after later local changes; ignore them for a bit.
+const ECHO_MS = 500;
 
 let state = await loadState();
 let saveQueued = false;
+let lastSaveAt = -Infinity;
 
 function commit(next) {
   state = next;
@@ -20,6 +23,7 @@ function commit(next) {
   saveQueued = true;
   requestAnimationFrame(() => {
     saveQueued = false;
+    lastSaveAt = performance.now();
     saveState(state);
   });
 }
@@ -63,6 +67,7 @@ monitor.addEventListener('pointercancel', releaseMonitor);
 monitor.addEventListener('keydown', (e) => {
   if (e.key !== ' ' && e.key !== 'Enter') return;
   e.preventDefault();
+  if (e.repeat) return;
   commit({ ...state, bypass: !state.bypass });
 });
 
@@ -102,7 +107,8 @@ function render() {
 }
 
 onStateChange((next) => {
-  if (JSON.stringify(next) === JSON.stringify(state)) return;
+  if (saveQueued || performance.now() - lastSaveAt < ECHO_MS) return;
+  if (statesEqual(next, state)) return;
   state = next;
   render();
 });

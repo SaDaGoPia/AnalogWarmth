@@ -10,7 +10,7 @@ export const STATUS_TEXT = Object.freeze({
   unsupported: 'No compatible en esta página',
   none: 'Sin audio detectado',
   off: 'Apagado',
-  inaccessible: 'Página no accesible · recarga la pestaña',
+  inaccessible: 'Página no accesible (si acabas de instalar, recarga la pestaña)',
   connecting: 'Conectando…',
 });
 

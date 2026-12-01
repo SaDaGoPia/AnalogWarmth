@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { DEFAULT_STATE, STORAGE_KEY, normalizeState, withKnob, withKnobReset, withPresetReset } from '../../shared/state.js';
+import { DEFAULT_STATE, STORAGE_KEY, normalizeState, statesEqual, withKnob, withKnobReset, withPresetReset } from '../../shared/state.js';
 
 const EMPTY = { tube: {}, tape: {}, vinyl: {}, console: {} };
 
@@ -45,4 +45,15 @@ test('withKnobReset removes one override; withPresetReset clears the preset', ()
   const cleared = withPresetReset({ ...other, preset: 'tube' });
   assert.deepEqual(cleared.overrides.tube, {});
   assert.deepEqual(cleared.overrides.vinyl, { noise: 50 });
+});
+
+test('statesEqual ignores key order and compares normalized values', () => {
+  const a = normalizeState({ preset: 'tape', overrides: { tape: { drive: 70, glue: 5 } } });
+  const b = { overrides: { console: {}, vinyl: {}, tape: { glue: 5, drive: 70 }, tube: {} }, preset: 'tape', bypass: false, enabled: true };
+  assert.notEqual(JSON.stringify(a), JSON.stringify(b));
+  assert.equal(statesEqual(a, b), true);
+  assert.equal(statesEqual(a, withKnob(a, 'drive', 71)), false);
+  assert.equal(statesEqual(a, { ...a, bypass: true }), false);
+  assert.equal(statesEqual(a, { ...a, preset: 'tube' }), false);
+  assert.equal(statesEqual(a, withKnobReset(a, 'glue')), false);
 });
