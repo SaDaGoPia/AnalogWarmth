@@ -553,7 +553,7 @@ git commit -m "feat: add saturation transfer curves"
 }
 ```
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 `test/unit/params.test.js`:
 ```js
@@ -644,12 +644,12 @@ test('mixGains is equal-power and bypass is pure dry', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecutar el test y comprobar que falla**
+- [x] **Step 2: Ejecutar el test y comprobar que falla**
 
 Run: `node --test test/unit/params.test.js`
 Expected: FAIL con `Cannot find module ... params.js`
 
-- [ ] **Step 3: Implementar `content/dsp/params.js`**
+- [x] **Step 3: Implementar `content/dsp/params.js`**
 
 ```js
 import { CURVE_RANGE } from './curves.js';
@@ -711,12 +711,12 @@ export function mixGains(mix, active) {
 }
 ```
 
-- [ ] **Step 4: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 4: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 git add content/dsp/params.js test/unit/params.test.js

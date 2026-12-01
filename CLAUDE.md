@@ -16,7 +16,7 @@ Extensión de navegador (Chrome y Firefox, Manifest V3, JavaScript puro, sin dep
 - [x] 2026-12-01: plan de implementación escrito (12 tareas).
 - [ ] Ejecución del plan: pendiente de elegir el modo (subagentes o en esta sesión).
 
-**Siguiente paso:** Task 4 del plan (Task 3 completada 2026-12-01).
+**Siguiente paso:** Task 5 del plan (Task 4 completada 2026-12-01).
 
 ## Decisiones clave
 
