@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "fraunces",
+        "createdAt": "2026-12-01T14:38:04.386Z",
+        "reason": "Claude design decision: Fraunces' soft 70s serif matches the user's analog/vinyl moodboard (retro 'analog' poster typography); chosen in the approved plan, not individually confirmed by the user"
+      }
+    ]
+  }
+}

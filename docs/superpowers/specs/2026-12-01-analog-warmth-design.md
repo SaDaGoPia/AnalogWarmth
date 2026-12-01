@@ -1,7 +1,7 @@
 # Analog Warmth — Diseño (v1)
 
 Fecha: 2026-12-01
-Estado: aprobado en brainstorming, pendiente de revisión del spec
+Estado: implementado (v1) — pendiente de prueba manual en Chrome y Firefox
 
 ## 1. Objetivo
 

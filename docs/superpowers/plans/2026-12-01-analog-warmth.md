@@ -3193,7 +3193,7 @@ git commit -m "feat: add hi-fi faceplate popup with per-preset themes"
 - Create: `README.md`
 - Modify: `CLAUDE.md` (Estado actual), `docs/superpowers/specs/2026-12-01-analog-warmth-design.md` (estado del spec)
 
-- [ ] **Step 1: Crear `README.md`**
+- [x] **Step 1: Crear `README.md`**
 
 ```markdown
 # Analog Warmth
@@ -3241,12 +3241,12 @@ Recarga las pestañas que ya estaban abiertas.
 
 Expected: todo correcto. Anotar en `CLAUDE.md` cualquier problema conocido que quede.
 
-- [ ] **Step 3: Actualizar `CLAUDE.md` y el estado del spec**
+- [x] **Step 3: Actualizar `CLAUDE.md` y el estado del spec**
 
 - En `CLAUDE.md`, sección "Estado actual": marcar la ejecución del plan como completada, con la fecha, y poner como siguiente paso las ideas de "Futuro" del spec §8.
 - En el spec, cambiar la línea `Estado:` a `Estado: implementado (v1)`.
 
-- [ ] **Step 4: Commit**
+- [x] **Step 4: Commit**
 
 ```bash
 git add README.md CLAUDE.md docs/superpowers/specs/2026-12-01-analog-warmth-design.md
