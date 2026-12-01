@@ -14,15 +14,16 @@ Extensión de navegador (Chrome y Firefox, Manifest V3, JavaScript puro, sin dep
 
 - [x] 2026-12-01: brainstorming y spec aprobados.
 - [x] 2026-12-01: plan de implementación escrito (12 tareas).
-- [x] 2026-12-01: plan ejecutado (Tasks 1–12) en la rama `feat/v1`; pendiente: prueba manual del usuario en Chrome/Firefox (checklist en README → «Lista de prueba manual») y decidir el merge a master.
+- [x] 2026-12-01: plan ejecutado (Tasks 1–12) en la rama `feat/v1`, más una ronda de correcciones tras la revisión final de toda la rama, que salió limpia. Pruebas: `npm test` 63/63 y harness 14/14.
+- [ ] Prueba manual del usuario en Chrome/Firefox (checklist en README → «Lista de prueba manual»).
+- [ ] Decidir el merge de `feat/v1` a master. No se ha hecho merge ni push.
 
-**Siguiente paso:** prueba manual de la extensión por el usuario; luego merge de `feat/v1` y las ideas de «Futuro» del spec §8.
+**Siguiente paso:** prueba manual de la extensión por el usuario. Si aparecen fallos, depurarlos con `superpowers:systematic-debugging`. Después, merge de `feat/v1` y las ideas de «Futuro» del spec §8.
 
-**Registro de ejecución (para el controlador):** `.superpowers/sdd/2026-12-01-analog-warmth/` (no versionado). Contiene:
-- `progress.md`: ledger con las decisiones tomadas y el estado de cada tarea. Léelo antes que nada al retomar.
-- `context.md`: restricciones comunes para los implementadores.
-- `reviewer-instructions.md`: instrucciones para los revisores.
-- `task-N-brief.md` y `task-N-report.md`: el encargo y el informe de cada tarea.
+**Registro de ejecución:** `.superpowers/sdd/2026-12-01-analog-warmth/` (no versionado). Se conserva hasta el merge porque contiene:
+- `progress.md`: el ledger con todas las decisiones («Ruling:») y los hallazgos menores aparcados.
+- Los informes de cada tarea.
+- `popup-stub.js`: sirve para previsualizar el popup en Playwright con una API falsa.
 
 ## Decisiones clave
 
