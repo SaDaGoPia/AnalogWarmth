@@ -24,17 +24,14 @@ Extensión de navegador (Chrome y Firefox, Manifest V3, JavaScript puro, sin dep
 - `reviewer-instructions.md`: instrucciones para los revisores.
 - `task-N-brief.md` y `task-N-report.md`: el encargo y el informe de cada tarea.
 
-Detalles del proceso:
-- Los subagentes implementadores usan el modelo Haiku y los revisores Sonnet.
-- Playwright MCP funciona dentro de los subagentes, así que sirve para ejecutar el harness (necesario en la Task 7).
-- Las pruebas manuales en el navegador (Tasks 9, 11 y 12) quedan para el usuario: en esta máquina no hay Chrome ni Firefox instalados.
-
 ## Decisiones clave
 
 - Captura con Web Audio sobre el elemento multimedia (`createMediaElementSource`), no con `tabCapture`. Un solo código para los dos navegadores. Foco principal: YouTube.
 - DSP solo con nodos nativos de Web Audio, por módulos. En el futuro un bloque se podrá sustituir por un `AudioWorklet`.
 - 4 presets (Tube, Tape, Vinyl, Console) y 9 perillas (Drive, Warmth, Bright, Glue, Wow, Noise, Width, Mix, Output).
 - Compensación de volumen automática en tiempo real para que el A/B sea justo.
+- A/B justo (revisión final): el camino seco va retrasado exactamente la latencia medida del procesado (en muestras enteras, `wetLatencySamples` en `chain.js`), la mezcla es de ganancia igual (`dry = 1 − mix`), la auto-ganancia arranca con una semilla por preset (`content/dsp/compensation.js`) y converge rápido los 2 primeros segundos, y un trim fijo cancela la ganancia de compensación interna del limitador.
+- Nunca se captura lo que quedaría mudo: medios con DRM (`mediaKeys` o evento `encrypted`) y URLs del mismo origen que redirigen a otro (sondeo `HEAD`) cuentan como "No compatible".
 - v1: solo popup. Para más adelante: un botón dentro de los controles de YouTube, presets de usuario y `AudioWorklet`.
 
 ## Comandos

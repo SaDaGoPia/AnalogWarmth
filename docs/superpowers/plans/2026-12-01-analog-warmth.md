@@ -32,6 +32,14 @@
 5. **Nuevo estado `waiting`** ("Haz clic en la página para activar") cuando el `AudioContext` no puede arrancar sin un gesto del usuario. No se captura el elemento hasta que el contexto esté en marcha, para no silenciarlo.
 6. **Estructura:** `presets.js` pasa a `shared/` (lo usan el content y el popup); los módulos DSP van planos en `content/dsp/`.
 
+Añadidas en la revisión final (sustituyen al punto 3 donde chocan):
+
+7. **Camino seco alineado con la latencia medida** del procesado, no solo con los 5 ms del wow: WaveShaper 4x (192 muestras) + look-ahead de 6 ms de cada compresor (glue y limitador) + retardo base del wow, todo en muestras enteras (1008 a 48 kHz, 941 a 44,1 kHz; medido en Chromium). Sin interpolación, SOURCE/bypass no pierde agudos.
+8. **Mezcla de ganancia igual** (`dry = 1 − mix`, `wet = mix`) en lugar de potencia constante: con los caminos alineados están muy correlados y la potencia constante sumaría +3 dB al 50 %.
+9. **Trim fijo tras el limitador** (−0,563 dB) que cancela su ganancia de compensación automática, invisible para la auto-ganancia.
+10. **Compensación con semilla:** cada captura o cambio de preset arranca con la compensación medida del preset (tabla en `content/dsp/compensation.js`) y converge con τ = 0,5 s durante 2 s; después, τ = 3 s.
+11. **Nunca capturar lo que quedaría mudo:** medios con DRM (`mediaKeys`/`encrypted`) y URLs del mismo origen que redirigen (sondeo `HEAD` con `redirect: 'manual'`) cuentan como "No compatible". Si un elemento ya capturado cambia a una fuente no capturable, se avisa y se marca como no compatible (no se puede deshacer).
+
 ## Mapa de archivos
 
 ```
@@ -44,11 +52,13 @@ analog-warmth/
   shared/api.js                 # T2  api, loadState, saveState, onStateChange
   content/content.js            # T9  bootstrap clásico → import(main.js)
   content/main.js               # T9  detección de medios, estado, puertos
-  content/capturable.js         # T8  captureCheck (CORS)
+  content/capturable.js         # T8  captureCheck (CORS, DRM)
+  content/probe.js              # revisión final: sondeo HEAD de redirecciones
   content/engine.js             # T8  AudioContext, cadenas, auto-gain
   content/dsp/curves.js         # T3
   content/dsp/params.js         # T4
   content/dsp/autogain.js       # T5
+  content/dsp/compensation.js   # revisión final: semillas de compensación por preset
   content/dsp/noise-gen.js      # T5
   content/dsp/ramp.js           # T7
   content/dsp/{saturation,tone,compressor,wowflutter,stereo,noise,output}.js  # T7
