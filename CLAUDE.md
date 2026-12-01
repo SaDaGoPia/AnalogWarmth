@@ -16,7 +16,7 @@ Extensión de navegador (Chrome y Firefox, Manifest V3, JavaScript puro, sin dep
 - [x] 2026-12-01: plan de implementación escrito (12 tareas).
 - [ ] Ejecución del plan en marcha con `superpowers:subagent-driven-development`, en la rama **`feat/v1`** (no en master). Tasks 1–6 implementadas y aprobadas en revisión.
 
-**Siguiente paso:** Task 8 del plan (Task 7 completada 2026-12-01).
+**Siguiente paso:** Task 9 del plan (Task 8 completada 2026-12-01).
 
 **Registro de ejecución (para el controlador):** `.superpowers/sdd/2026-12-01-analog-warmth/` (no versionado). Contiene:
 - `progress.md`: ledger con las decisiones tomadas y el estado de cada tarea. Léelo antes que nada al retomar.

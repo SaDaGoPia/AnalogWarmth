@@ -1603,7 +1603,7 @@ git commit -m "feat: build analog DSP chain from native Web Audio nodes"
 - Produces: `createEngine() → { ready() → Promise<boolean>, attach(el) → chain|null, setState(state), setPlaying(el, playing), levels() → [l, r], has(el), hasChains() }`.
 - Reglas: `createMediaElementSource` se llama una sola vez por elemento (`WeakMap`). Al liberar una cadena (el elemento sale del DOM estando en pausa), la fuente se reconecta directamente a `destination`. Si falla la construcción, el audio pasa sin procesar.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 `test/unit/capturable.test.js`:
 ```js
@@ -1634,12 +1634,12 @@ test('no source yet', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecutar el test y comprobar que falla**
+- [x] **Step 2: Ejecutar el test y comprobar que falla**
 
 Run: `node --test test/unit/capturable.test.js`
 Expected: FAIL con `Cannot find module ... capturable.js`
 
-- [ ] **Step 3: Implementar `content/capturable.js`**
+- [x] **Step 3: Implementar `content/capturable.js`**
 
 ```js
 // Capturing a cross-origin media element without CORS makes Web Audio output silence,
@@ -1657,12 +1657,12 @@ export function captureCheck(el, pageOrigin) {
 }
 ```
 
-- [ ] **Step 4: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 4: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 5: Implementar `content/engine.js`** (depende del navegador; se verifica en la Task 9)
+- [x] **Step 5: Implementar `content/engine.js`** (depende del navegador; se verifica en la Task 9)
 
 ```js
 import { PRESETS, resolveKnobs } from '../shared/presets.js';
@@ -1783,7 +1783,7 @@ export function createEngine() {
 }
 ```
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add content/capturable.js content/engine.js test/unit/capturable.test.js
