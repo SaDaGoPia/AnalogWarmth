@@ -2419,7 +2419,7 @@ git commit -m "feat: add popup knob, VU and status logic"
 - Consumes: todo lo de T1, T2 y T10; el protocolo de puertos de T9.
 - Produces: `createKnob(def, {onInput, onReset}) → {el, setValue(v), setModified(bool)}` (`setValue` se ignora mientras se arrastra), `createSelector(container, [{id,label}], onChange) → {setValue(id)}`, `createVuMeter(canvas, channel) → {refresh(off), update(rms, dt)}`, `createDeco(root) → {setWow(v), update(l, r, dt, active)}`.
 
-- [ ] **Step 1: Descargar las fuentes (OFL) y sus licencias**
+- [x] **Step 1: Descargar las fuentes (OFL) y sus licencias**
 
 ```bash
 mkdir -p popup/fonts
@@ -2432,7 +2432,7 @@ head -c 4 popup/fonts/*.woff2 | cat -v
 ```
 Expected: cada `.woff2` empieza por `wOF2` y pesa más de 10 KB; los `.txt` contienen "SIL OPEN FONT LICENSE". Si alguna descarga falla, continuar: el CSS tiene alternativas del sistema (Georgia y Consolas). Anotarlo en el commit.
 
-- [ ] **Step 2: Reemplazar `popup/popup.html`**
+- [x] **Step 2: Reemplazar `popup/popup.html`**
 
 ```html
 <!doctype html>
@@ -2527,7 +2527,7 @@ Expected: cada `.woff2` empieza por `wOF2` y pesa más de 10 KB; los `.txt` cont
 </html>
 ```
 
-- [ ] **Step 3: Crear `popup/popup.css`**
+- [x] **Step 3: Crear `popup/popup.css`**
 
 ```css
 @font-face { font-family: 'Fraunces'; src: url('fonts/fraunces-700.woff2') format('woff2'); font-weight: 700; font-style: normal; }
@@ -2711,7 +2711,7 @@ body::after {
 
 La posición y el ancho de la palanca del monitor (`--lever-x`, `--lever-w`) los fija `popup.js` (Step 8), porque las dos etiquetas tienen anchos distintos.
 
-- [ ] **Step 4: Crear `popup/components/knob.js`**
+- [x] **Step 4: Crear `popup/components/knob.js`**
 
 ```js
 import { dragValue, formatValue, keyValue, valueToAngle } from './knob-math.js';
@@ -2801,7 +2801,7 @@ export function createKnob(def, { onInput, onReset }) {
 }
 ```
 
-- [ ] **Step 5: Crear `popup/components/selector.js`**
+- [x] **Step 5: Crear `popup/components/selector.js`**
 
 ```js
 const ANGLES = [-60, -20, 20, 60];
@@ -2844,7 +2844,7 @@ export function createSelector(container, options, onChange) {
 }
 ```
 
-- [ ] **Step 6: Crear `popup/components/vumeter.js`**
+- [x] **Step 6: Crear `popup/components/vumeter.js`**
 
 ```js
 import { rmsToVu, vuStep, vuToPosition } from './vu-math.js';
@@ -2957,7 +2957,7 @@ export function createVuMeter(canvas, channel) {
 }
 ```
 
-- [ ] **Step 7: Crear `popup/components/deco.js`**
+- [x] **Step 7: Crear `popup/components/deco.js`**
 
 ```js
 import { rmsToVu, vuToPosition } from './vu-math.js';
@@ -3003,7 +3003,7 @@ export function createDeco(root) {
 }
 ```
 
-- [ ] **Step 8: Crear `popup/popup.js`**
+- [x] **Step 8: Crear `popup/popup.js`**
 
 ```js
 import { api, loadState, onStateChange, saveState } from '../shared/api.js';
@@ -3173,12 +3173,12 @@ try {
 
 Expected: todo lo anterior se cumple. Ajustar el CSS si algo desborda los 600 px de alto o se ve desalineado.
 
-- [ ] **Step 10: Ejecutar los tests unitarios**
+- [x] **Step 10: Ejecutar los tests unitarios**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 11: Commit**
+- [x] **Step 11: Commit**
 
 ```bash
 git add popup
