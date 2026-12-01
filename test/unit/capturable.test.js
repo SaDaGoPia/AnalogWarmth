@@ -23,3 +23,10 @@ test('cross-origin sources need a crossOrigin attribute', () => {
 test('no source yet', () => {
   assert.equal(captureCheck({ currentSrc: '', src: '', crossOrigin: null }, PAGE), 'no-source');
 });
+
+test('media with EME keys (DRM) is protected, whatever its source', () => {
+  const mediaKeys = {};
+  assert.equal(captureCheck({ currentSrc: 'blob:https://www.youtube.com/0f9e', crossOrigin: null, mediaKeys }, PAGE), 'protected');
+  assert.equal(captureCheck({ currentSrc: '', src: '', crossOrigin: null, mediaKeys }, PAGE), 'protected');
+  assert.equal(captureCheck({ currentSrc: 'blob:https://www.youtube.com/0f9e', crossOrigin: null, mediaKeys: null }, PAGE), 'ok');
+});
