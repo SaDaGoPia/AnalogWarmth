@@ -276,7 +276,7 @@ git commit -m "feat: add knob definitions and analog presets"
 - Consumes: `PRESET_IDS`, `KNOB_DEFS`, `clampKnob` (Task 1).
 - Produces: `STORAGE_KEY = 'aw:state'`, `DEFAULT_STATE`, `normalizeState(raw) → State`, `withKnob(state, id, value) → State`, `withKnobReset(state, id) → State`, `withPresetReset(state) → State`; `api`, `loadState() → Promise<State>`, `saveState(state) → Promise`, `onStateChange(cb) → unsubscribe`.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 `test/unit/state.test.js`:
 ```js
@@ -330,12 +330,12 @@ test('withKnobReset removes one override; withPresetReset clears the preset', ()
 });
 ```
 
-- [ ] **Step 2: Ejecutar el test y comprobar que falla**
+- [x] **Step 2: Ejecutar el test y comprobar que falla**
 
 Run: `node --test test/unit/state.test.js`
 Expected: FAIL con `Cannot find module ... shared/state.js`
 
-- [ ] **Step 3: Implementar `shared/state.js`**
+- [x] **Step 3: Implementar `shared/state.js`**
 
 ```js
 import { KNOB_DEFS, PRESET_IDS, clampKnob } from './presets.js';
@@ -387,7 +387,7 @@ export function withPresetReset(state) {
 }
 ```
 
-- [ ] **Step 4: Implementar `shared/api.js`** (sin test unitario: depende de las APIs del navegador; se verifica en las tareas 9 y 11)
+- [x] **Step 4: Implementar `shared/api.js`** (sin test unitario: depende de las APIs del navegador; se verifica en las tareas 9 y 11)
 
 ```js
 import { STORAGE_KEY, normalizeState } from './state.js';
@@ -412,12 +412,12 @@ export function onStateChange(callback) {
 }
 ```
 
-- [ ] **Step 5: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 5: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS (todos los tests de presets y state)
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add shared/state.js shared/api.js test/unit/state.test.js
