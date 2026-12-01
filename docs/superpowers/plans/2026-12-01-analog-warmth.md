@@ -926,7 +926,7 @@ git commit -m "feat: add loudness auto-gain and noise generators"
 - El harness importa `createChain` de `content/dsp/chain.js` (Task 7) y por eso **fallará** al cargarse hasta que exista la Task 7. Es el "test rojo" de la Task 7.
 - Contrato del harness: tras ejecutarse, `document.title` es `HARNESS PASS` o `HARNESS FAIL` y `window.__harness` es `[{name, pass, info}]`.
 
-- [ ] **Step 1: Escribir el test que falla**
+- [x] **Step 1: Escribir el test que falla**
 
 `test/unit/analysis.test.js`:
 ```js
@@ -950,12 +950,12 @@ test('peak and rmsDb', () => {
 });
 ```
 
-- [ ] **Step 2: Ejecutar el test y comprobar que falla**
+- [x] **Step 2: Ejecutar el test y comprobar que falla**
 
 Run: `node --test test/unit/analysis.test.js`
 Expected: FAIL con `Cannot find module ... analysis.js`
 
-- [ ] **Step 3: Implementar `test/harness/analysis.js`**
+- [x] **Step 3: Implementar `test/harness/analysis.js`**
 
 ```js
 export function toneLevelDb(x, freq, sampleRate) {
@@ -985,12 +985,12 @@ export function rmsDb(x) {
 }
 ```
 
-- [ ] **Step 4: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 4: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS
 
-- [ ] **Step 5: Crear `tools/serve.mjs`** (servidor estático: los módulos ES no cargan desde `file://`)
+- [x] **Step 5: Crear `tools/serve.mjs`** (servidor estático: los módulos ES no cargan desde `file://`)
 
 ```js
 import { createServer } from 'node:http';
@@ -1030,7 +1030,7 @@ createServer(async (req, res) => {
 });
 ```
 
-- [ ] **Step 6: Crear `test/harness/index.html`**
+- [x] **Step 6: Crear `test/harness/index.html`**
 
 ```html
 <!doctype html>
@@ -1055,7 +1055,7 @@ createServer(async (req, res) => {
 </html>
 ```
 
-- [ ] **Step 7: Crear `test/harness/harness.js`**
+- [x] **Step 7: Crear `test/harness/harness.js`**
 
 ```js
 import { createChain } from '../../content/dsp/chain.js';
@@ -1178,12 +1178,12 @@ document.title = allPass ? 'HARNESS PASS' : 'HARNESS FAIL';
 window.__harness = results;
 ```
 
-- [ ] **Step 8: Comprobar que el harness falla (todavía no existe `chain.js`)**
+- [x] **Step 8: Comprobar que el harness falla (todavía no existe `chain.js`)**
 
 Run: `node tools/serve.mjs` (en segundo plano) y abrir `http://localhost:8080/test/harness/` (Playwright MCP `browser_navigate` o un navegador local).
 Expected: error de carga de módulo (404 de `content/dsp/chain.js`), el título sigue siendo "Analog Warmth — harness" y el resumen sigue en "Ejecutando…". Detener el servidor después.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add tools/serve.mjs test/harness test/unit/analysis.test.js
