@@ -78,7 +78,7 @@ analog-warmth/
 - Produces: `KNOB_DEFS: {id,label,min,max,step,unit}[]`, `PRESET_IDS: string[]`, `PRESETS: {[id]: {label, name, knobs, character}}`, `getKnobDef(id)`, `clampKnob(id, value) → number|null`, `resolveKnobs(presetId, overrides?) → knobs`, `isModified(presetId, overrides?) → boolean`.
 - `character = { curve: 'tube'|'tape'|'vinyl'|'console', warmthMode: 'shelf'|'bump', hiss: number, crackle: number, bassMonoHz: number, crosstalkDb: number|null }`.
 
-- [ ] **Step 1: Crear `package.json` y `.gitignore`**
+- [x] **Step 1: Crear `package.json` y `.gitignore`**
 
 `package.json`:
 ```json
@@ -103,7 +103,7 @@ web-ext-artifacts/
 *.xpi
 ```
 
-- [ ] **Step 2: Escribir el test que falla**
+- [x] **Step 2: Escribir el test que falla**
 
 `test/unit/presets.test.js`:
 ```js
@@ -170,12 +170,12 @@ test('isModified is true only when an override differs from the base', () => {
 });
 ```
 
-- [ ] **Step 3: Ejecutar el test y comprobar que falla**
+- [x] **Step 3: Ejecutar el test y comprobar que falla**
 
 Run: `node --test test/unit/presets.test.js`
 Expected: FAIL con `Cannot find module ... shared/presets.js`
 
-- [ ] **Step 4: Implementar `shared/presets.js`**
+- [x] **Step 4: Implementar `shared/presets.js`**
 
 ```js
 export const KNOB_DEFS = Object.freeze([
@@ -252,12 +252,12 @@ export function isModified(presetId, overrides) {
 }
 ```
 
-- [ ] **Step 5: Ejecutar los tests y comprobar que pasan**
+- [x] **Step 5: Ejecutar los tests y comprobar que pasan**
 
 Run: `npm test`
 Expected: PASS (6 tests)
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add package.json .gitignore shared/presets.js test/unit/presets.test.js
