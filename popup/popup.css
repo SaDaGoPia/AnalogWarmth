@@ -145,6 +145,7 @@ body.is-off .filament { opacity: .15; animation: none; }
   position: relative; display: inline-grid; grid-template-columns: auto auto; padding: 3px; border: 0; border-radius: 4px;
   background: linear-gradient(#1d1611, #2c231c); box-shadow: inset 0 1px 3px rgba(0,0,0,.7);
   font-size: 9px; letter-spacing: .12em; cursor: pointer; touch-action: none;
+  flex: none; white-space: nowrap;
 }
 .monitor::before {
   content: ''; position: absolute; top: 3px; bottom: 3px; left: var(--lever-x, 3px); width: var(--lever-w, 50%); border-radius: 3px;
@@ -153,7 +154,7 @@ body.is-off .filament { opacity: .15; animation: none; }
 }
 .monitor span { position: relative; z-index: 1; padding: 7px 8px; color: rgba(243,230,207,.45); transition: color .14s; }
 .monitor[aria-pressed="true"] .m-source, .monitor[aria-pressed="false"] .m-tape { color: var(--ink); }
-.status { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 9.5px; color: var(--ink-soft); text-align: right; }
+.status { display: flex; flex: 1; min-width: 0; align-items: center; justify-content: flex-end; gap: 6px; margin: 0; font-size: 9.5px; line-height: 1.35; color: var(--ink-soft); text-align: right; }
 .status-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #8a7d6c; }
 .status[data-status="processing"] .status-dot { background: var(--accent); box-shadow: 0 0 5px var(--accent); }
 .status[data-status="waiting"] .status-dot { background: var(--amber); }
