@@ -2,6 +2,8 @@
 
 A Chrome and Firefox extension that gives the audio of YouTube, and of any page with `<video>`/`<audio>`, an analog character: tube, tape, vinyl or console.
 
+![The four presets: Tube, Tape, Vinyl and Console](docs/images/hero.png)
+
 Tested in Zen Browser (Firefox-based). The popup's interface text is in Spanish.
 
 ## Features
@@ -11,6 +13,22 @@ Tested in Zen Browser (Firefox-based). The popup's interface text is in Spanish.
 - **Fair A/B:** the original and the processed sound are level-matched automatically, so "louder" never fools your ears.
 - **70s hi-fi popup:** live needle VU meters and a visual theme for each preset (glowing valve, spinning cassette reels, turning record, LED meters).
 - **Never mutes a page:** if a media element can't be processed safely, it plays untouched.
+
+## The presets
+
+| Preset | Character | Visual theme |
+|---|---|---|
+| **Tube** | Asymmetric valve saturation (2nd harmonic), extra body, slightly softened highs | Glowing valve |
+| **Tape** | Soft tape saturation, low-end "head bump", rounded highs, gentle glue, wow & flutter, tape hiss | Cassette whose reels waver with WOW |
+| **Vinyl** | Light saturation, warm mids, softened highs, mono bass, slightly narrower image, crackle | Spinning record |
+| **Console** | Subtle saturation, strong glue compression, channel crosstalk, neutral tone | Green/amber/red LED meters |
+
+Each preset is only a starting point: move any knob and it shows as *modificado* (modified) until you press RESET.
+
+<p align="center">
+  <img src="docs/images/in-action-vinyl.png" alt="Analog Warmth processing a song on YouTube with a modified Vinyl preset" width="360"><br>
+  <em>Running on YouTube in Zen Browser: Vinyl preset with the crackle turned up.</em>
+</p>
 
 ## Installation (developer mode)
 
