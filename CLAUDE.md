@@ -15,10 +15,11 @@ Extensión de navegador (Chrome y Firefox, Manifest V3, JavaScript puro, sin dep
 - [x] 2026-12-01: brainstorming y spec aprobados.
 - [x] 2026-12-01: plan de implementación escrito (12 tareas).
 - [x] 2026-12-01: plan ejecutado (Tasks 1–12) en la rama `feat/v1`, más una ronda de correcciones tras la revisión final de toda la rama, que salió limpia. Pruebas: `npm test` 63/63 y harness 14/14.
-- [ ] Prueba manual del usuario en Chrome/Firefox (checklist en README → «Lista de prueba manual»).
-- [ ] Decidir el merge de `feat/v1` a master. No se ha hecho merge ni push.
+- [x] 2026-12-02: el usuario la probó en Zen Browser (basado en Firefox): funciona. Se corrigió un detalle visual del pie (interruptor SOURCE/TAPE MONITOR partido en dos líneas).
+- [x] 2026-12-02: merge de `feat/v1` a master. Licencia MIT. Publicación en GitHub como repositorio público (el usuario crea el repo vacío y se hace push de master).
+- [ ] Probar también en Chrome (checklist en README → «Lista de prueba manual»).
 
-**Siguiente paso:** prueba manual de la extensión por el usuario. Si aparecen fallos, depurarlos con `superpowers:systematic-debugging`. Después, merge de `feat/v1` y las ideas de «Futuro» del spec §8.
+**Siguiente paso:** ideas de «Futuro» del spec §8; la primera es un botón dentro de los controles de YouTube. Cada idea nueva empieza con `superpowers:brainstorming`.
 
 **Registro de ejecución:** `.superpowers/sdd/2026-12-01-analog-warmth/` (no versionado). Se conserva hasta el merge porque contiene:
 - `progress.md`: el ledger con todas las decisiones («Ruling:») y los hallazgos menores aparcados.

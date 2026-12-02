@@ -2,7 +2,11 @@
 
 Extensión para Chrome y Firefox que da color analógico (válvulas, cinta, vinilo, consola) al audio de YouTube y de otras páginas con `<video>`/`<audio>`.
 
+Probada en Zen Browser (basado en Firefox).
+
 ## Instalar (modo desarrollo)
+
+Descarga el código (*Code* → *Download ZIP* en GitHub, o `git clone`) y descomprímelo.
 
 **Chrome:** `chrome://extensions` → activar *Modo de desarrollador* → *Cargar descomprimida* → elegir esta carpeta.
 
@@ -61,3 +65,7 @@ Las pruebas en navegador no se pueden automatizar aquí. Repetir en Chrome **y**
 - Si un elemento ya procesado cambia su fuente a otro origen sin CORS (o pasa a DRM), queda en silencio hasta recargar la página: la captura de Web Audio no se puede deshacer. La extensión lo avisa en la consola y el estado pasa a "No compatible en esta página".
 - Medios dentro de Shadow DOM no se detectan.
 - Si la pestaña no ha recibido ningún clic, el navegador no deja arrancar el audio: el estado dice "Haz clic en la página para activar".
+
+## Licencia
+
+Código bajo licencia [MIT](LICENSE). Las fuentes incluidas en `popup/fonts/` (Fraunces e IBM Plex Mono) se distribuyen bajo la SIL Open Font License; sus textos están junto a ellas.
